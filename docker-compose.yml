@@ -1,0 +1,16 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      JWT_SECRET: change-this-in-production
+      CORS_ORIGINS: http://localhost:8080
+    volumes:
+      - ./database:/app/database
+  web:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api

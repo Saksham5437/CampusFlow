@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+uploads/
+database/backups/
+.pytest_cache/
+.presentation-chrome-profile/
+frontend/node_modules/
+frontend/dist/

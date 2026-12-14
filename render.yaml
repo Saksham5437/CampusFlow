@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: campusflow-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+    disk:
+      name: campusflow-data
+      mountPath: /opt/render/project/src/backend/database
+      sizeGB: 1
+
+  - type: web
+    name: campusflow-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
